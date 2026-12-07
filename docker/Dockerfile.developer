@@ -1,0 +1,10 @@
+#本docker提供：go编译器+fluidsynth 作为开发者的基础环境
+
+# go基础镜像 + 用命令安装fluidsynth
+
+
+FROM golang:1.25-bookworm
+RUN apt update && apt install fluidsynth -y
+WORKDIR /notecraft
+
+CMD ["bash"]

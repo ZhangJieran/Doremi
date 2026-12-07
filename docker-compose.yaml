@@ -1,0 +1,19 @@
+services:  
+  notecraft:
+    build: 
+      context: .
+      dockerfile: ./docker/Dockerfile.developer
+    image : notecraft-image
+    container_name : notecraft
+    volumes:
+      - .:/notecraft
+    stdin_open: true    # 等价 -i
+    tty: true           # 等价 -t
+  
+  postgres_db:
+    build: 
+      context: .
+      dockerfile: ./docker/Dockerfile.postgreSQL
+    image: postgres-image
+    container_name: postgreSQL
+    

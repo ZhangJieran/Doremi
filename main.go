@@ -1,9 +1,14 @@
 package main
 
 import (
-	"NoteCraft/play"
+	"fmt"
+	"github.com/joho/godotenv"
 )
 
 func main(){
+	_ = godotenv.Load()
 	
 }
+
+
+
