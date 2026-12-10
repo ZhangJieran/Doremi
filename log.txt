@@ -1,4 +1,0 @@
-time=2026-12-10T14:53:32.256Z level=WARN msg=test !BADKEY=Warn
-time=2026-12-10T14:53:32.257Z level=ERROR msg=test !BADKEY=Error
-time=2026-12-10T14:54:30.014Z level=WARN msg=test !BADKEY=Warn
-time=2026-12-10T14:54:30.015Z level=ERROR msg=test !BADKEY=Error

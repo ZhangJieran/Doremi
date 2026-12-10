@@ -2,8 +2,10 @@ package agent
 
 import (
 	"bytes"
-	"net/http"
 	"io"
+	"net/http"
+
+	"github.com/ZhangJieran/Doremi/internal/logger"
 )
 
 type Agent struct {
@@ -27,8 +29,10 @@ func (a *Agent) Send(head *http.Header,json_body string) (resp *http.Response,er
 	// 先把json_body转换成io.Reader
 	body := a.set_body(json_body)
 	request,err := http.NewRequest(http.MethodPost, a.BaseUrl,body)
-	if err!=nil {return nil,err}
-	
+	if err!=nil {
+		logger.Logger.Debug("Doremi/internal/agent/model.go Send:NewRequest() failed",err)
+		return nil,err
+	}
 	// 处理请求头
 	// 根据openai文档,api key应放在请求头
 	// 强制请求头Conten-Type为json,防止传入的head没写或误写
@@ -39,7 +43,10 @@ func (a *Agent) Send(head *http.Header,json_body string) (resp *http.Response,er
 	// 发送请求
 	client := &http.Client{}
 	resp,err = client.Do(request)
-	if err!=nil { return nil,err }
+	if err!=nil {
+		logger.Logger.Debug("Doremi/internal/agent/model.go Send:Can not send to LLM",err)
+		return nil,err 
+	}
 	
 	return resp,nil
 }

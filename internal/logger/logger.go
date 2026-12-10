@@ -71,11 +71,13 @@ func (l *LoggerManager) Fatal(msg string,args ...any) {
 
 
 func CreateLogger() *LoggerManager {
-
-	fmt.Println(os.Getenv("LOG_FILE"),"----")
 	file,err := os.OpenFile( os.Getenv("LOG_FILE"),os.O_CREATE|os.O_WRONLY|os.O_APPEND,0777 )
 	if err!=nil {
-		fmt.Println("Doremi/internal/logger/logger.go GetLogger: Can not open log file",err)
+		fmt.Println(
+			"Doremi/internal/logger/logger.go GetLogger: Can not open log file",
+			os.Getenv("LOG_FILE"),
+			err,
+		)
 		os.Exit(-1)
 	}
 
