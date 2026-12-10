@@ -1,2 +1,0 @@
-FROM postgres:19
-CMD ["su postgres","&&","psql"]

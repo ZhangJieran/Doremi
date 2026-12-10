@@ -3,17 +3,23 @@ services:
     build: 
       context: .
       dockerfile: ./docker/Dockerfile.developer
-    image : notecraft-image
-    container_name : notecraft
+    image : doremi-image
+    container_name : doremi
     volumes:
-      - .:/notecraft
+      - .:/Doremi
     stdin_open: true    # 等价 -i
     tty: true           # 等价 -t
-  
+    env_file:
+      - .env
+      
   postgres_db:
-    build: 
-      context: .
-      dockerfile: ./docker/Dockerfile.postgreSQL
-    image: postgres-image
+    image: postgres:19
     container_name: postgreSQL
-    
+    restart: always      # 容器挂了/重启机器后，自动重新拉起（除非你手动 stop）
+    shm_size: 128mb      # 给容器的 /dev/shm 共享内存 128MB
+    environment:         # 设置环境变量（传给容器）
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}   
+    ports: 
+      - "5432:5432"
+

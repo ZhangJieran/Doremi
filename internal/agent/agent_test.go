@@ -6,18 +6,12 @@ import (
 	"net/http"
 	"testing"
 	"os"
-	
-	"github.com/joho/godotenv"
 )
 
 
 
 
 func Test_Agent(t *testing.T) {
-	err := godotenv.Load("../.env")
-	if err!=nil {
-		t.Fatalf(".env Path Error %v",err)
-	}
 	var test_Agent = &Agent{
 		Model:   os.Getenv("MODEL"),
 		BaseUrl: os.Getenv("BASE_URL"),
